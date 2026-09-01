@@ -139,7 +139,7 @@ async def root():
 async def get_schedule(
     dept: Optional[str] = Query(None, description="Filter by department (e.g. CS, EE, MT, HUM)"),
     section: Optional[str] = Query(None, description="Filter by section (e.g. BCS-1A, BCS-3A, BCS-5A, BCS-7A)"),
-    batch: Optional[str] = Query(None, description="Filter by batch (e.g. 2024, 2023, 2022, 2021, FA23)"),
+    batch: Optional[str] = Query(None, description="Filter by batch (e.g. 2024, 2023, 2022, 2021, FA24, FA23)"),
     day: Optional[str] = Query(None, description="Filter by day (Monday to Friday)"),
     room: Optional[str] = Query(None, description="Filter by classroom / lab name"),
     instructor: Optional[str] = Query(None, description="Filter by instructor name"),
@@ -152,6 +152,19 @@ async def get_schedule(
     tt = get_active_timetable()
     sessions = tt.sessions
 
+    # Helper alias resolver for batch/section
+    def resolve_batch_key(query_str: str) -> Optional[str]:
+        q = query_str.lower()
+        if "2024" in q or "fa24" in q or "sp24" in q or "bcs-1" in q or "bcs-2" in q:
+            return "Batch 2024"
+        if "2023" in q or "fa23" in q or "sp23" in q or "bcs-3" in q or "bcs-4" in q:
+            return "Batch 2023"
+        if "2022" in q or "fa22" in q or "sp22" in q or "bcs-5" in q or "bcs-6" in q:
+            return "Batch 2022"
+        if "2021" in q or "fa21" in q or "sp21" in q or "bcs-7" in q or "bcs-8" in q:
+            return "Batch 2021"
+        return None
+
     if dept:
         dept_clean = dept.strip().upper()
         sessions = [
@@ -159,13 +172,21 @@ async def get_schedule(
             if dept_clean in s.department.upper() or (dept_clean == "CS" and s.department in ["CS", "SE", "IT"])
         ]
 
-    if section:
-        sec_clean = section.strip().lower()
-        sessions = [s for s in sessions if sec_clean in s.section.lower() or sec_clean in s.course.lower()]
-
     if batch:
-        batch_clean = batch.strip().lower()
-        sessions = [s for s in sessions if batch_clean in s.batch.lower() or batch_clean in s.course.lower()]
+        target_b = resolve_batch_key(batch)
+        if target_b:
+            sessions = [s for s in sessions if s.batch == target_b]
+        else:
+            b_clean = batch.strip().lower()
+            sessions = [s for s in sessions if b_clean in s.batch.lower()]
+
+    if section:
+        target_b = resolve_batch_key(section)
+        sec_clean = section.strip().lower()
+        if target_b:
+            sessions = [s for s in sessions if s.batch == target_b or sec_clean in s.section.lower()]
+        else:
+            sessions = [s for s in sessions if sec_clean in s.section.lower()]
 
     if day:
         day_clean = day.strip().lower()
@@ -182,12 +203,16 @@ async def get_schedule(
     if is_lab is not None:
         sessions = [s for s in sessions if s.is_lab == is_lab]
 
+    # Sort strictly by slot number then start time
+    sessions.sort(key=lambda s: (s.slots[0] if s.slots else 99, s.start_time))
+
     return {
         "title": tt.title,
         "semester": tt.semester,
         "total_results": len(sessions),
         "sessions": [s.to_dict() for s in sessions]
     }
+
 
 
 @app.get("/api/my-schedule", tags=["Schedule Queries"])

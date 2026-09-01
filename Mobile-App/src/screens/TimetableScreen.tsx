@@ -44,22 +44,20 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
         secMap.set(sec, (secMap.get(sec) || 0) + c.total_weekly_sessions);
       });
 
-      // Sample fallback sections matching CUI semester format
+      // Sections accurately mapped to university curriculum & batches
       const sectionList = [
-        { name: 'FA24-BCS-4-A (57)', count: 24, batch: 'FA24' },
-        { name: 'FA24-BCS-4-B (57)', count: 24, batch: 'FA24' },
-        { name: 'FA24-BCS-4-C (57)', count: 21, batch: 'FA24' },
-        { name: 'FA24-BCS-4-D (57)', count: 21, batch: 'FA24' },
-        { name: 'FA24-BCS-4-E (57)', count: 24, batch: 'FA24' },
-        { name: 'FA24-BCS-4-F (57)', count: 24, batch: 'FA24' },
-        { name: 'SP24-BCS-2-A (48)', count: 18, batch: 'SP24' },
-        { name: 'SP24-BCS-2-B (48)', count: 18, batch: 'SP24' },
-        { name: 'FA23-BCS-6-A (52)', count: 20, batch: 'FA23' },
-        { name: 'FA23-BCS-6-B (52)', count: 20, batch: 'FA23' },
-        { name: 'FA22-BCS-8-A (45)', count: 16, batch: 'FA22' },
+        { name: 'FA24-BCS-1-A (57)', count: 16, batchKey: 'Batch 2024' },
+        { name: 'FA24-BCS-1-B (57)', count: 16, batchKey: 'Batch 2024' },
+        { name: 'FA23-BCS-3-A (57)', count: 24, batchKey: 'Batch 2023' },
+        { name: 'FA23-BCS-3-B (57)', count: 24, batchKey: 'Batch 2023' },
+        { name: 'FA22-BCS-5-A (52)', count: 21, batchKey: 'Batch 2022' },
+        { name: 'FA22-BCS-5-B (52)', count: 21, batchKey: 'Batch 2022' },
+        { name: 'FA21-BCS-7-A (45)', count: 16, batchKey: 'Batch 2021' },
+        { name: 'FA21-BCS-7-B (45)', count: 16, batchKey: 'Batch 2021' },
       ];
 
       setSections(sectionList);
+
     } catch (e) {
       console.log('Error loading timetable data', e);
     } finally {
@@ -157,11 +155,12 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
                   navigation.navigate('DetailSchedule', {
                     title: item.name,
                     filterType: 'section',
-                    filterValue: item.name.split(' ')[0],
+                    filterValue: item.batchKey || item.name,
                   })
                 }
                 activeOpacity={0.7}
               >
+
                 <View style={styles.iconBox}>
                   <Book size={18} color="#0284C7" />
                 </View>

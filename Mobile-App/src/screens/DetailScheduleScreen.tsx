@@ -56,13 +56,23 @@ export const DetailScheduleScreen: React.FC<DetailScheduleScreenProps> = ({ rout
         const res = await ApiService.getTeacherSchedule(filterValue);
         list = res.sessions.filter((s) => s.day.toLowerCase() === selectedDay.toLowerCase());
       } else {
-        // Section query
-        const res = await ApiService.getSchedule({ day: selectedDay });
+        // Precise Section & Batch query
+        const res = await ApiService.getSchedule({
+          batch: filterValue,
+          section: filterValue,
+          day: selectedDay,
+        });
         list = res.sessions;
       }
 
-      list.sort((a, b) => a.start_time.localeCompare(b.start_time));
+      list.sort((a, b) => {
+        const slotA = a.slots[0] || 99;
+        const slotB = b.slots[0] || 99;
+        if (slotA !== slotB) return slotA - slotB;
+        return a.start_time.localeCompare(b.start_time);
+      });
       setSessions(list);
+
     } catch (e) {
       console.log('Error fetching detail schedule', e);
     } finally {
