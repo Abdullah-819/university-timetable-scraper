@@ -163,8 +163,54 @@ class TimetableParser:
                 if progress_callback:
                     progress_callback(page_idx + 1, total_pages, current_day, len(all_sessions))
 
-        timetable.sessions = all_sessions
+        # Merge consecutive single-slot sessions into combined sessions
+        timetable.sessions = self._merge_consecutive_sessions(all_sessions)
         return timetable
+
+    def _merge_consecutive_sessions(self, sessions: List[Session]) -> List[Session]:
+        """
+        Merges consecutive sessions for the same course, instructor, and room on the same day
+        (e.g. Slot 4 + Slot 5 continuous theory lectures).
+        """
+        if not sessions:
+            return []
+
+        # Sort by day, course, instructor, room, and start slot
+        sessions_sorted = sorted(
+            sessions,
+            key=lambda s: (s.day, s.course, s.instructor, s.room, s.is_lab, s.slots[0] if s.slots else 0)
+        )
+
+        merged: List[Session] = []
+        for s in sessions_sorted:
+            if not merged:
+                merged.append(s)
+                continue
+
+            last = merged[-1]
+            can_merge = (
+                last.day == s.day and
+                last.course == s.course and
+                last.instructor == s.instructor and
+                last.room == s.room and
+                last.is_lab == s.is_lab and
+                last.slots and s.slots and
+                last.slots[-1] + 1 == s.slots[0]
+            )
+
+            if can_merge:
+                last.slots = sorted(list(set(last.slots + s.slots)))
+                last.end_time = s.end_time
+                if not last.is_lab:
+                    last.session_type = "Lecture" if len(last.slots) == 1 else "2-Hour Lecture"
+                last.is_one_hr = False
+            else:
+                merged.append(s)
+
+        day_order = {d: i for i, d in enumerate(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])}
+        merged.sort(key=lambda s: (day_order.get(s.day, 99), s.slots[0] if s.slots else 99, s.start_time, s.course))
+        return merged
+
 
     def _parse_page_table(self, table: List[List[Optional[str]]], day: str) -> List[Session]:
         sessions: List[Session] = []

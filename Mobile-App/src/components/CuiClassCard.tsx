@@ -37,52 +37,72 @@ export const CuiClassCard: React.FC<CuiClassCardProps> = ({
 
   // Determine theme according to user's 4-color palette
   const getSlotTheme = () => {
-    if (session.is_lab) {
+    const isMultiSlot = session.slots && session.slots.length > 1;
+    const slotLabel = isMultiSlot
+      ? `S${session.slots[0]}-S${session.slots[session.slots.length - 1]}`
+      : `S${session.slots[0] || 1}`;
+
+    if (session.is_lab || session.session_type?.toLowerCase().includes('lab')) {
       return {
-        bg: '#FAF7DC', // Warm Gold / Yellow
+        bg: '#FAF7DC', // Warm Gold / Yellow for Lab
         text: '#8A7B0A',
         pillBg: '#EFE7FA',
         pillText: '#3E0F8D',
-        duration: '2h 50m',
-        slotName: session.slots.length > 1 ? `S${session.slots[0]}-S${session.slots[session.slots.length - 1]}` : `S${session.slots[0] || 1}`,
-        isLab: true,
+        duration: isMultiSlot ? '2h 50m' : '1h 25m',
+        slotName: slotLabel,
+        typeTag: 'Lab',
       };
     }
+
+    if (isMultiSlot) {
+      return {
+        bg: '#E9E0F8', // Violet tint for 2-hour lecture
+        text: '#5B1EB8',
+        pillBg: '#FAF7DC',
+        pillText: '#8A7B0A',
+        duration: '2h 50m',
+        slotName: slotLabel,
+        typeTag: '2-Hr Lecture',
+      };
+    }
+
     if (session.is_one_hr) {
       return {
-        bg: '#EFE7FA', // Lavender Purple
+        bg: '#EFE7FA', // Lavender Purple for 1-hour
         text: '#3E0F8D',
         pillBg: '#FAF7DC',
         pillText: '#8A7B0A',
         duration: '1h 25m',
-        slotName: `S${session.slots[0] || 1}`,
-        isLab: false,
+        slotName: slotLabel,
+        typeTag: '1-Hr Lecture',
       };
     }
+
     const slotIdx = session.slots[0] || 1;
-    if (slotIdx % 2 === 1) {
-      return {
-        bg: '#E9E0F8', // Violet tint
-        text: '#5B1EB8',
-        pillBg: '#FAF7DC',
-        pillText: '#8A7B0A',
-        duration: '1h 25m',
-        slotName: `S${slotIdx}`,
-        isLab: false,
-      };
-    }
     return {
-      bg: '#EEEEEE', // Neutral Gray tint
+      bg: slotIdx % 2 === 1 ? '#E9E0F8' : '#EEEEEE',
       text: '#3E0F8D',
-      pillBg: '#E9E0F8',
-      pillText: '#5B1EB8',
+      pillBg: '#FAF7DC',
+      pillText: '#8A7B0A',
       duration: '1h 25m',
-      slotName: `S${slotIdx}`,
-      isLab: false,
+      slotName: slotLabel,
+      typeTag: 'Lecture',
     };
   };
 
   const theme = getSlotTheme();
+
+  // Clean course title with explicit (Lab) or (Lecture) tag
+  const getDisplayCourseTitle = () => {
+    let title = session.course;
+    if (session.is_lab && !title.toLowerCase().includes('lab')) {
+      return `${title} (Lab)`;
+    }
+    if (session.is_one_hr && !title.toLowerCase().includes('1 hr') && !title.toLowerCase().includes('lab')) {
+      return `${title} (1 hr)`;
+    }
+    return title;
+  };
 
   return (
     <Animated.View
@@ -107,7 +127,7 @@ export const CuiClassCard: React.FC<CuiClassCardProps> = ({
         {/* Title & Duration Badge */}
         <View style={styles.titleRow}>
           <Text style={styles.courseTitle} numberOfLines={2}>
-            {session.course}
+            {getDisplayCourseTitle()}
           </Text>
 
           <View style={[styles.durationPill, { backgroundColor: theme.pillBg }]}>
@@ -174,13 +194,13 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   slotNameText: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '900',
     marginBottom: 2,
     letterSpacing: -0.3,
   },
   slotTimeText: {
-    fontSize: 9,
+    fontSize: 8.5,
     fontWeight: '700',
     textAlign: 'center',
   },
