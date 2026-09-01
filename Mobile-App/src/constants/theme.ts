@@ -1,52 +1,80 @@
 export const Colors = {
-  // Backgrounds
-  background: '#0B0F19',
-  surface: '#131C2E',
-  surfaceLight: '#1E293B',
-  surfaceHover: '#25334A',
-  
-  // Primary & Accents
-  primary: '#38BDF8',       // Electric Cyan
-  primaryDark: '#0284C7',
-  primaryGlow: 'rgba(56, 189, 248, 0.15)',
-  secondary: '#818CF8',     // Indigo
-  
-  // Session Badges
-  labBadgeBg: 'rgba(245, 158, 11, 0.15)',
-  labBadgeText: '#F59E0B',  // Amber
-  labBorder: '#F59E0B',
+  // CUI Official Navy Blue Theme
+  primary: '#003B73',        // Deep CUI Navy Blue
+  primaryDark: '#00254D',
+  primaryLight: '#0056A8',
+  headerBg: '#003B73',
+  primaryGlow: 'rgba(0, 59, 115, 0.12)',
 
-  oneHrBadgeBg: 'rgba(168, 85, 247, 0.15)',
-  oneHrBadgeText: '#C084FC', // Purple
-  oneHrBorder: '#A855F7',
+  // Background & Surfaces
+  background: '#F4F6FA',     // Soft light gray
+  surface: '#FFFFFF',        // Pure white cards
+  surfaceLight: '#F8FAFC',
+  surfaceSecondary: '#F8FAFC',
+  border: '#E2E8F0',
+  borderLight: '#EDF2F7',
 
-  lecBadgeBg: 'rgba(16, 185, 129, 0.15)',
-  lecBadgeText: '#34D399',  // Emerald Green
-  lecBorder: '#10B981',
+  // Text Colors
+  textPrimary: '#1E293B',
+  textSecondary: '#64748B',
+  textMuted: '#94A3B8',
+  textWhite: '#FFFFFF',
 
-  breakBadgeBg: 'rgba(99, 102, 241, 0.15)',
-  breakBadgeText: '#A5B4FC',
+  // Pastel Slot Block Colors (Matching real app screenshots)
+  slotBlue: {
+    bg: '#DDEEFF',
+    text: '#0284C7',
+    tagBg: '#E0F2FE',
+    tagText: '#0369A1',
+  },
+  slotAmber: {
+    bg: '#FFE8D1',
+    text: '#D97706',
+    tagBg: '#FEF3C7',
+    tagText: '#B45309',
+  },
+  slotGreen: {
+    bg: '#D4F5E2',
+    text: '#059669',
+    tagBg: '#D1FAE5',
+    tagText: '#047857',
+  },
+  slotPurple: {
+    bg: '#F0E5FC',
+    text: '#9333EA',
+    tagBg: '#F3E8FF',
+    tagText: '#7E22CE',
+  },
 
-  // Text
-  textPrimary: '#F8FAFC',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
-  
-  // Borders & Dividers
-  border: '#1E293B',
-  borderLight: '#334155',
-  
-  // Status
+  // Available Status Badges
+  availableBg: '#E8F8F0',
+  availableText: '#10B981',
+  availableDot: '#10B981',
+
+  // General Status
   success: '#10B981',
   error: '#EF4444',
   warning: '#F59E0B',
+  labBadgeText: '#D97706',
+  labBadgeBg: '#FEF3C7',
+  labBorder: '#F59E0B',
+  oneHrBadgeBg: '#F3E8FF',
+  oneHrBadgeText: '#9333EA',
+  oneHrBorder: '#A855F7',
+  lecBadgeBg: '#E0F2FE',
+  lecBadgeText: '#0284C7',
+  lecBorder: '#0284C7',
+
+  // Tab bar
+  tabActive: '#003B73',
+  tabInactive: '#94A3B8',
 };
 
-export const SlotTimes = {
-  1: { start: '08:30', end: '09:55', label: 'Slot 1' },
-  2: { start: '09:55', end: '11:20', label: 'Slot 2' },
-  3: { start: '11:20', end: '12:45', label: 'Slot 3' },
-  break: { start: '12:45', end: '13:40', label: 'Prayer Break' },
-  4: { start: '13:40', end: '15:05', label: 'Slot 4' },
-  5: { start: '15:05', end: '16:30', label: 'Slot 5' },
-};
+
+export const SlotTimes = [
+  { id: 1, name: 'S1', time: '8:30 - 9:55' },
+  { id: 2, name: 'S2', time: '9:55 - 11:20' },
+  { id: 3, name: 'S3', time: '11:20 - 12:45' },
+  { id: 4, name: 'S4', time: '1:40 - 3:05' },
+  { id: 5, name: 'S5', time: '3:05 - 4:30' },
+];
