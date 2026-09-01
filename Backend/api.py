@@ -22,13 +22,35 @@ from src.parser import TimetableParser
 from src.exporter import TimetableExporter
 from src.models import Timetable, Session
 
+import json
+
 # Global in-memory cache for ultra-fast (<10ms) responses
 CACHED_TIMETABLE: Optional[Timetable] = None
-CACHED_PDF_PATH: Optional[str] = None
+CACHED_SOURCE: str = "timetable.json"
+
+
+def load_from_json(json_path: str = "timetable.json") -> Optional[Timetable]:
+    """Loads timetable from pre-parsed JSON file."""
+    if not os.path.exists(json_path):
+        json_path = os.path.join(os.path.dirname(__file__), "timetable.json")
+    
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            tt = Timetable(
+                title=data.get("title", "COMSATS University Timetable"),
+                semester=data.get("semester", "SU26"),
+                generation_date=data.get("generation_date", ""),
+                sessions=[Session.from_dict(s) for s in data.get("sessions", [])]
+            )
+            return tt
+        except Exception as e:
+            print(f"Warning loading timetable.json: {e}")
+    return None
 
 
 def get_pdf_path() -> str:
-    
     """Finds the timetable PDF in the target folder or fallback locations."""
     target_dirs = [
         "target",
@@ -62,16 +84,40 @@ def get_pdf_path() -> str:
 
 
 def reload_timetable(pdf_path: Optional[str] = None) -> Timetable:
-    global CACHED_TIMETABLE, CACHED_PDF_PATH
+    global CACHED_TIMETABLE, CACHED_SOURCE
+    
+    # 1. First priority: Load from single static timetable.json
+    tt = load_from_json()
+    if tt and tt.sessions and not pdf_path:
+        CACHED_TIMETABLE = tt
+        CACHED_SOURCE = "timetable.json"
+        return CACHED_TIMETABLE
+
+    # 2. Fallback to parsing PDF and writing timetable.json
     if not pdf_path or not os.path.exists(pdf_path):
         pdf_path = get_pdf_path()
 
     if not os.path.exists(pdf_path):
-        raise FileNotFoundError(f"No timetable PDF found at '{pdf_path}' or in 'target/' folder.")
+        raise FileNotFoundError(f"No timetable PDF or JSON found at '{pdf_path}'.")
 
     parser = TimetableParser(pdf_path)
     CACHED_TIMETABLE = parser.parse()
-    CACHED_PDF_PATH = pdf_path
+    CACHED_SOURCE = os.path.basename(pdf_path)
+
+    # Save to timetable.json for permanent fast single source
+    try:
+        json_data = {
+            "title": CACHED_TIMETABLE.title,
+            "semester": CACHED_TIMETABLE.semester,
+            "generation_date": CACHED_TIMETABLE.generation_date,
+            "total_sessions": len(CACHED_TIMETABLE.sessions),
+            "sessions": [s.to_dict() for s in CACHED_TIMETABLE.sessions]
+        }
+        with open("timetable.json", "w", encoding="utf-8") as f:
+            json.dump(json_data, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"Notice saving timetable.json: {e}")
+
     return CACHED_TIMETABLE
 
 
@@ -82,19 +128,20 @@ def get_active_timetable() -> Timetable:
     return CACHED_TIMETABLE
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Pre-loads timetable data into memory on server startup."""
     try:
         tt = reload_timetable()
-        print(f"✅ Backend Ready: Loaded {len(tt.sessions)} sessions from '{CACHED_PDF_PATH}'")
+        print(f"Backend Ready: Loaded {len(tt.sessions)} sessions from '{CACHED_SOURCE}'")
     except Exception as e:
-        print(f"⚠️ Startup Notice: Timetable not yet loaded: {e}")
+        print(f"Startup Notice: Timetable not yet loaded: {e}")
     yield
 
 
 app = FastAPI(
-    title="🎓 University Timetable REST API",
+    title="University Timetable REST API",
     description="High-performance backend service powering mobile applications (Flutter, React Native, Kotlin) and web schedule viewers.",
     version="1.0.0",
     lifespan=lifespan
@@ -124,15 +171,16 @@ async def root():
             "semester": tt.semester,
             "title": tt.title,
             "total_sessions": len(tt.sessions),
-            "source_pdf": os.path.basename(CACHED_PDF_PATH) if CACHED_PDF_PATH else "None",
+            "source": CACHED_SOURCE,
             "docs_url": "/docs"
         }
     except Exception as e:
         return {
             "status": "degraded",
-            "message": f"Waiting for timetable PDF: {str(e)}",
+            "message": f"Waiting for timetable data: {str(e)}",
             "docs_url": "/docs"
         }
+
 
 
 @app.get("/api/schedule", tags=["Schedule Queries"])

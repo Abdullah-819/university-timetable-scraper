@@ -1,0 +1,1036 @@
+{
+  "title": "COMSATS University Islamabad, Sahiwal",
+  "semester": "SU26",
+  "generation_date": "17/07/2026",
+  "total_sessions": 52,
+  "sessions": [
+    {
+      "day": "Monday",
+      "course": "Data Structures",
+      "session_type": "Lab",
+      "instructor": "Ms. Rimsha Rafiq",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Rimsha Rafiq\nData Structures (Lab)\nCLab-4",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Monday",
+      "course": "Applied Physics",
+      "session_type": "2-Hour Lecture",
+      "instructor": "M.Asif Imran",
+      "department": "EE",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "EE M.Asif Imran\nApplied Physics (1 hr)\nC3 (48)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Monday",
+      "course": "Human Resource Management",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Nusra Rehman",
+      "department": "HUM",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Nusra Rehman\nHuman Resource Management\nC2 (48)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Monday",
+      "course": "Multivariable Calculus",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Sana Nasir",
+      "department": "MT",
+      "room": "C1.1",
+      "capacity": 77,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Ms. Sana Nasir\nMultivariable Calculus\nC1.1 (77)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Monday",
+      "course": "Mobile Application Development",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Mr. Jamshed Iqbal",
+      "department": "CS",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "11:20",
+      "end_time": "12:45",
+      "slots": [
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Mr. Jamshed Iqbal\nMobile Application Development\n(1 hr)\nC1.2 (48)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Monday",
+      "course": "Applied Physics",
+      "session_type": "2-Hour Lecture",
+      "instructor": "M.Asif Imran",
+      "department": "EE",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "EE M.Asif Imran\nApplied Physics (1 hr)\nC1.2 (48)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Monday",
+      "course": "Compiler Construction",
+      "session_type": "Lecture",
+      "instructor": "Mr. Ghias ul Din Bulbun",
+      "department": "CS",
+      "room": "CLab-3",
+      "capacity": null,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Ghias ul Din Bulbun\nCompiler Construction\nCLab-3",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Monday",
+      "course": "Computer Organization and Assembly Language",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr.Gohar Liaqat",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr.Gohar Liaqat\nComputer Organization and\nAssembly Language (1 hr)\nC3 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Monday",
+      "course": "Mobile Application Development",
+      "session_type": "Lab",
+      "instructor": "Mr. Jamshed Iqbal",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr. Jamshed Iqbal\nMobile Application Development (Lab)\nCLab-4",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Monday",
+      "course": "Data Structures",
+      "session_type": "Lecture",
+      "instructor": "Ms. Rimsha Rafiq",
+      "department": "CS",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "15:05",
+      "end_time": "16:30",
+      "slots": [
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Rimsha Rafiq\nData Structures\nC2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Programming Fundamentals",
+      "session_type": "Lab",
+      "instructor": "Mr. Hamza Arif",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr. Hamza Arif\nProgramming Fundamentals (Lab)\nCLab-4",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Web Development",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Aqsa Tehseen",
+      "department": "CS",
+      "room": "C1.3",
+      "capacity": 77,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Aqsa Tehseen\nWeb Development (1 hr)\nC1.3 (77)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Linear Algebra",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Prof. Dr. Sabir Ali Shahzad",
+      "department": "MT",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Prof. Dr. Sabir Ali Shahzad\nLinear Algebra\nC1.2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Machine Learning",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Dr. Zeshan Raza",
+      "department": "CS",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Dr. Zeshan Raza\nMachine Learning\nC1.4 (77)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Multivariable Calculus",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Sana Nasir",
+      "department": "MT",
+      "room": "C1.1",
+      "capacity": 77,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Ms. Sana Nasir\nMultivariable Calculus\nC1.1 (77)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Web Development",
+      "session_type": "Lab",
+      "instructor": "Ms. Aqsa Tehseen",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "11:20",
+      "end_time": "15:05",
+      "slots": [
+        3,
+        4
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Aqsa Tehseen\nWeb Development (Lab)\nCLab-4",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Compiler Construction",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr. Ghias ul Din Bulbun",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Ghias ul Din Bulbun\nCompiler Construction (1 Hr)\nC3 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Data Structures",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Rimsha Rafiq",
+      "department": "CS",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Rimsha Rafiq\nData Structures\nC1.2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Human Resource Management",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Nusra Rehman",
+      "department": "HUM",
+      "room": "C1.1",
+      "capacity": 77,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Nusra Rehman\nHuman Resource Management\nC1.1 (77)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Tuesday",
+      "course": "Programming Fundamentals",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr. Hamza Arif",
+      "department": "CS",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Hamza Arif\nProgramming Fundamentals\nC1.4 (77)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Data Structures",
+      "session_type": "Lecture",
+      "instructor": "Ms. Rimsha Rafiq",
+      "department": "CS",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "08:30",
+      "end_time": "09:55",
+      "slots": [
+        1
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Rimsha Rafiq\nData Structures\nC1.2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Programming Fundamentals",
+      "session_type": "Lab",
+      "instructor": "Mr. Hamza Arif",
+      "department": "CS",
+      "room": "CLab-6",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr. Hamza Arif\nProgramming Fundamentals (Lab)\nCLab-6",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Web Development",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Ms. Aqsa Tehseen",
+      "department": "CS",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "08:30",
+      "end_time": "09:55",
+      "slots": [
+        1
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Ms. Aqsa Tehseen\nWeb Development (1 hr)\nC1.4 (77)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Compiler Construction",
+      "session_type": "Lecture",
+      "instructor": "Mr. Ghias ul Din Bulbun",
+      "department": "CS",
+      "room": "CLab-3",
+      "capacity": null,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Ghias ul Din Bulbun\nCompiler Construction\nCLab-3",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Data Structures",
+      "session_type": "Lab",
+      "instructor": "Ms. Rimsha Rafiq",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Rimsha Rafiq\nData Structures (Lab)\nCLab-4",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Machine Learning",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Dr. Zeshan Raza",
+      "department": "CS",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Dr. Zeshan Raza\nMachine Learning\nC1.2 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Calculus and Analytic Geometry",
+      "session_type": "Lecture",
+      "instructor": "Prof. Dr. Shahid Qaisar",
+      "department": "MT",
+      "room": "C1.3",
+      "capacity": 77,
+      "start_time": "11:20",
+      "end_time": "12:45",
+      "slots": [
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Prof. Dr. Shahid Qaisar\nCalculus and Analytic Geometry\nC1.3 (77)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Fundamentals Digital Logic Design",
+      "session_type": "Lab",
+      "instructor": "Mr.Asad Ali Khan",
+      "department": "EE",
+      "room": "DLD Lab",
+      "capacity": null,
+      "start_time": "11:20",
+      "end_time": "15:05",
+      "slots": [
+        3,
+        4
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "EE Mr.Asad Ali Khan\nFundamentals Digital Logic\nDesign (Lab)\nDLD Lab",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Information Security",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Ms. Mahnoor Fatima",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Ms. Mahnoor Fatima\nInformation Security (1hr)\nC3 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Mobile Application Development",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr. Jamshed Iqbal",
+      "department": "CS",
+      "room": "C1.2",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Jamshed Iqbal\nMobile Application Development\n(1 hr)\nC1.2 (48)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Programming Fundamentals",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr. Hamza Arif",
+      "department": "CS",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Hamza Arif\nProgramming Fundamentals\nC1.4 (77)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Wednesday",
+      "course": "Calculus and Analytic Geometry",
+      "session_type": "Lecture",
+      "instructor": "Prof. Dr. Shahid Qaisar",
+      "department": "MT",
+      "room": "C1.3",
+      "capacity": 77,
+      "start_time": "15:05",
+      "end_time": "16:30",
+      "slots": [
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Prof. Dr. Shahid Qaisar\nCalculus and Analytic Geometry\nC1.3 (77)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Applied Physics",
+      "session_type": "Lab",
+      "instructor": "Mr.Kashif",
+      "department": "EE",
+      "room": "Physics Lab",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "EE Mr.Kashif\nApplied Physics (Lab)\nPhysics Lab",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Computer Organization and Assembly Language",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Mr.Gohar Liaqat",
+      "department": "CS",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "08:30",
+      "end_time": "09:55",
+      "slots": [
+        1
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Mr.Gohar Liaqat\nComputer Organization and\nAssembly Language (1 hr)\nC2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Information Security",
+      "session_type": "Lab",
+      "instructor": "Ms. Mahnoor Fatima",
+      "department": "CS",
+      "room": "CLab-6",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Mahnoor Fatima\nInformation Security (Lab)\nCLab-6",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Mobile Application Development",
+      "session_type": "Lab",
+      "instructor": "Mr. Jamshed Iqbal",
+      "department": "CS",
+      "room": "CLab-3",
+      "capacity": null,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr. Jamshed Iqbal\nMobile Application Development (Lab)\nCLab-3",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Calculus and Analytic Geometry",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Prof. Dr. Shahid Qaisar",
+      "department": "MT",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Prof. Dr. Shahid Qaisar\nCalculus and Analytic Geometry\nC1.4 (77)",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Compiler Construction",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Mr. Ghias ul Din Bulbun",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "Mr. Ghias ul Din Bulbun\nCompiler Construction (1 Hr)\nC3 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Web Development",
+      "session_type": "Lab",
+      "instructor": "Ms. Aqsa Tehseen",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Aqsa Tehseen\nWeb Development (Lab)\nCLab-4",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Linear Algebra",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Prof. Dr. Sabir Ali Shahzad",
+      "department": "MT",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "11:20",
+      "end_time": "15:05",
+      "slots": [
+        3,
+        4
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "MT Prof. Dr. Sabir Ali Shahzad\nLinear Algebra\nC2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Applied Physics",
+      "session_type": "Lab",
+      "instructor": "Mr.Kashif",
+      "department": "EE",
+      "room": "Physics Lab",
+      "capacity": null,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "EE Mr.Kashif\nApplied Physics (Lab)\nPhysics Lab",
+      "batch": "Batch 2024",
+      "section": "BCS-1A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Computer Organization and Assembly Language",
+      "session_type": "Lab",
+      "instructor": "Mr.Gohar Liaqat",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr.Gohar Liaqat\nComputer Organization and Assembly Language (Lab)\nCLab-4",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Fundamentals Digital Logic Design",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Dr.Waqar Tahir",
+      "department": "EE",
+      "room": "C1.4",
+      "capacity": 77,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "EE Dr.Waqar Tahir\nFundamentals Digital Logic\nDesign (1 hr)\nC1.4 (77)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Web Development",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Ms. Aqsa Tehseen",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "13:40",
+      "end_time": "15:05",
+      "slots": [
+        4
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Ms. Aqsa Tehseen\nWeb Development (1 hr)\nC3 (48)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Information Security",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Ms. Mahnoor Fatima",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "15:05",
+      "end_time": "16:30",
+      "slots": [
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Ms. Mahnoor Fatima\nInformation Security (1hr)\nC3 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Thursday",
+      "course": "Mobile Application Development",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Mr. Jamshed Iqbal",
+      "department": "CS",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "15:05",
+      "end_time": "16:30",
+      "slots": [
+        5
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Mr. Jamshed Iqbal\nMobile Application Development\n(1 hr)\nC2 (48)",
+      "batch": "Batch 2022",
+      "section": "BCS-5A"
+    },
+    {
+      "day": "Friday",
+      "course": "Computer Organization and Assembly Language",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Mr.Gohar Liaqat",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "08:30",
+      "end_time": "09:55",
+      "slots": [
+        1
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Mr.Gohar Liaqat\nComputer Organization and\nAssembly Language (1 hr)\nC3 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Friday",
+      "course": "Fundamentals Digital Logic Design",
+      "session_type": "2-Hour Lecture",
+      "instructor": "Dr.Waqar Tahir",
+      "department": "EE",
+      "room": "C2",
+      "capacity": 48,
+      "start_time": "08:30",
+      "end_time": "11:20",
+      "slots": [
+        1,
+        2
+      ],
+      "is_lab": false,
+      "is_one_hr": false,
+      "raw_text": "EE Dr.Waqar Tahir\nFundamentals Digital Logic\nDesign (1 hr)\nC2 (48)",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Friday",
+      "course": "Computer Organization and Assembly Language",
+      "session_type": "Lab",
+      "instructor": "Mr.Gohar Liaqat",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "09:55",
+      "end_time": "12:45",
+      "slots": [
+        2,
+        3
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Mr.Gohar Liaqat\nComputer Organization and Assembly Language (Lab)\nCLab-4",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Friday",
+      "course": "Information Security",
+      "session_type": "1-Hour Lecture",
+      "instructor": "Ms. Mahnoor Fatima",
+      "department": "CS",
+      "room": "C3",
+      "capacity": 48,
+      "start_time": "09:55",
+      "end_time": "11:20",
+      "slots": [
+        2
+      ],
+      "is_lab": false,
+      "is_one_hr": true,
+      "raw_text": "Ms. Mahnoor Fatima\nInformation Security (1hr)\nC3 (48)",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    },
+    {
+      "day": "Friday",
+      "course": "Fundamentals Digital Logic Design",
+      "session_type": "Lab",
+      "instructor": "Mr.Asad Ali Khan",
+      "department": "EE",
+      "room": "DLD Lab",
+      "capacity": null,
+      "start_time": "11:20",
+      "end_time": "15:05",
+      "slots": [
+        3,
+        4
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "EE Mr.Asad Ali Khan\nFundamentals Digital Logic\nDesign (Lab)\nDLD Lab",
+      "batch": "Batch 2023",
+      "section": "BCS-3A"
+    },
+    {
+      "day": "Friday",
+      "course": "Information Security",
+      "session_type": "Lab",
+      "instructor": "Ms. Mahnoor Fatima",
+      "department": "CS",
+      "room": "CLab-4",
+      "capacity": null,
+      "start_time": "13:40",
+      "end_time": "16:30",
+      "slots": [
+        4,
+        5
+      ],
+      "is_lab": true,
+      "is_one_hr": false,
+      "raw_text": "Ms. Mahnoor Fatima\nInformation Security (Lab)\nCLab-4",
+      "batch": "Batch 2021",
+      "section": "BCS-7A"
+    }
+  ]
+}

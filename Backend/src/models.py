@@ -22,6 +22,27 @@ class Session:
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
 
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "Session":
+        return cls(
+            day=data.get("day", ""),
+            course=data.get("course", ""),
+            session_type=data.get("session_type", "Lecture"),
+            instructor=data.get("instructor", "TBA"),
+            department=data.get("department", "CS"),
+            room=data.get("room", "TBA"),
+            capacity=data.get("capacity"),
+            start_time=data.get("start_time", ""),
+            end_time=data.get("end_time", ""),
+            slots=data.get("slots", [1]),
+            is_lab=data.get("is_lab", False),
+            is_one_hr=data.get("is_one_hr", False),
+            raw_text=data.get("raw_text", ""),
+            batch=data.get("batch", ""),
+            section=data.get("section", "")
+        )
+
+
 @dataclass
 class Timetable:
     title: str = "COMSATS University Islamabad, Sahiwal"

@@ -10,9 +10,9 @@ const KEYS = {
 };
 
 // Default fallback URL:
-// 10.0.2.2 is localhost for Android Emulator
-// Change in settings for Real Device Wi-Fi IP or Cloud URL
-export const DEFAULT_BACKEND_URL = 'http://10.0.2.2:8000';
+// 192.168.43.60 is the Wi-Fi LAN IP (for iPhone, Android, and emulators)
+export const DEFAULT_BACKEND_URL = 'http://192.168.43.60:8000';
+
 
 export const StorageService = {
   // Backend URL
