@@ -7,7 +7,7 @@ import {
   StatusBar,
   Dimensions,
 } from 'react-native';
-import { GraduationCap, Sparkles, BookOpen } from 'lucide-react-native';
+import { GraduationCap, Sparkles } from 'lucide-react-native';
 import { StorageService } from '../storage';
 import { Colors } from '../constants/theme';
 
@@ -63,7 +63,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" backgroundColor="#2C0B66" />
 
       {/* Decorative Glow Elements */}
       <View style={styles.glowTop} />
@@ -82,7 +82,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
         <View style={styles.emblemWrapper}>
           <View style={styles.emblemOuterRing}>
             <View style={styles.emblemInnerBox}>
-              <GraduationCap size={44} color={Colors.primary} />
+              <GraduationCap size={44} color="#E4DA72" strokeWidth={2.2} />
             </View>
           </View>
         </View>
@@ -94,9 +94,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
 
         <View style={styles.divider} />
 
-        {/* App Title */}
+        {/* App Title Badge */}
         <View style={styles.appBadge}>
-          <Sparkles size={14} color={Colors.primary} style={{ marginRight: 5 }} />
+          <Sparkles size={14} color="#E4DA72" style={{ marginRight: 6 }} strokeWidth={2.2} />
           <Text style={styles.appBadgeText}>TIMETABLE & ACADEMIC MANAGER</Text>
         </View>
 
@@ -114,25 +114,25 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#070B14',
+    backgroundColor: '#1E064A', // Deep Royal Purple Dark Background
     alignItems: 'center',
     justifyContent: 'center',
   },
   glowTop: {
     position: 'absolute',
     top: -80,
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
+    width: 280,
+    height: 280,
+    borderRadius: 140,
+    backgroundColor: 'rgba(149, 100, 221, 0.25)', // #9564DD glow
   },
   glowBottom: {
     position: 'absolute',
     bottom: -100,
-    width: 320,
-    height: 320,
-    borderRadius: 160,
-    backgroundColor: 'rgba(99, 102, 241, 0.08)',
+    width: 340,
+    height: 340,
+    borderRadius: 170,
+    backgroundColor: 'rgba(228, 218, 114, 0.12)', // #E4DA72 glow
   },
   contentContainer: {
     alignItems: 'center',
@@ -140,42 +140,42 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   emblemWrapper: {
-    marginBottom: 24,
+    marginBottom: 22,
   },
   emblemOuterRing: {
-    width: 104,
-    height: 104,
-    borderRadius: 52,
+    width: 106,
+    height: 106,
+    borderRadius: 53,
     borderWidth: 2,
-    borderColor: 'rgba(56, 189, 248, 0.35)',
+    borderColor: 'rgba(228, 218, 114, 0.4)', // #E4DA72 Gold Ring
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(56, 189, 248, 0.05)',
+    backgroundColor: 'rgba(149, 100, 221, 0.15)',
   },
   emblemInnerBox: {
-    width: 82,
-    height: 82,
-    borderRadius: 41,
-    backgroundColor: '#111928',
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: '#3E0F8D', // #3E0F8D Deep Royal Purple
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.6)',
-    shadowColor: Colors.primary,
+    borderWidth: 1.5,
+    borderColor: '#E4DA72',
+    shadowColor: '#E4DA72',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
     elevation: 8,
   },
   uniSubtitle: {
     fontSize: 10,
     fontWeight: '800',
-    color: Colors.primary,
-    letterSpacing: 2,
+    color: '#E4DA72', // Gold
+    letterSpacing: 2.2,
     marginBottom: 6,
   },
   uniTitle: {
-    fontSize: 34,
+    fontSize: 36,
     fontWeight: '900',
     color: '#FFFFFF',
     letterSpacing: 4,
@@ -183,52 +183,52 @@ const styles = StyleSheet.create({
   },
   uniSubHeading: {
     fontSize: 13,
-    fontWeight: '700',
-    color: '#CBD5E1',
+    fontWeight: '800',
+    color: '#E9E0F8',
     letterSpacing: 3,
     marginBottom: 16,
     textAlign: 'center',
   },
   divider: {
-    width: 48,
-    height: 2,
-    backgroundColor: Colors.primary,
-    borderRadius: 1,
+    width: 52,
+    height: 2.5,
+    backgroundColor: '#E4DA72', // Gold accent line
+    borderRadius: 2,
     marginBottom: 18,
   },
   appBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#162238',
+    backgroundColor: 'rgba(62, 15, 141, 0.6)',
     paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    borderColor: 'rgba(228, 218, 114, 0.35)',
     marginBottom: 36,
   },
   appBadgeText: {
     fontSize: 10,
     fontWeight: '800',
-    color: Colors.primary,
+    color: '#FFFFFF',
     letterSpacing: 1,
   },
   progressTrack: {
     width: width * 0.65,
-    height: 4,
-    backgroundColor: '#1E293B',
-    borderRadius: 2,
+    height: 5,
+    backgroundColor: '#3E0F8D',
+    borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 12,
   },
   progressBar: {
     height: '100%',
-    backgroundColor: Colors.primary,
-    borderRadius: 2,
+    backgroundColor: '#E4DA72', // Gold progress bar
+    borderRadius: 3,
   },
   footerNote: {
     fontSize: 11,
-    color: Colors.textMuted,
-    fontWeight: '500',
+    color: '#9B90B0',
+    fontWeight: '600',
   },
 });

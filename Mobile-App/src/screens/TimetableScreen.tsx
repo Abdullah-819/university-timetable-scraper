@@ -7,13 +7,14 @@ import {
   TextInput,
   FlatList,
   RefreshControl,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Book, User, ChevronRight } from 'lucide-react-native';
+import { BookOpen, GraduationCap, ChevronRight, Search, Sparkles } from 'lucide-react-native';
 import { ApiService } from '../api/client';
 import { CuiHeader } from '../components/CuiHeader';
 import { Colors } from '../constants/theme';
-import { TeacherInfo, CourseInfo } from '../types';
+import { TeacherInfo } from '../types';
 
 interface TimetableScreenProps {
   navigation: any;
@@ -24,27 +25,19 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
   const [searchQuery, setSearchQuery] = useState<string>('');
   
   const [teachers, setTeachers] = useState<TeacherInfo[]>([]);
-  const [sections, setSections] = useState<{ name: string; count: number; batch?: string }[]>([]);
+  const [sections, setSections] = useState<{ name: string; count: number; batchKey: string }[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const loadData = async () => {
     try {
       setLoading(true);
-      const [tList, courses] = await Promise.all([
+      const [tList] = await Promise.all([
         ApiService.getTeachers(),
         ApiService.getCourses(),
       ]);
       setTeachers(tList);
 
-      // Extract unique sections from courses or predefined sections
-      const secMap = new Map<string, number>();
-      courses.forEach((c) => {
-        const sec = c.section || 'BCS-3A';
-        secMap.set(sec, (secMap.get(sec) || 0) + c.total_weekly_sessions);
-      });
-
-      // Sections accurately mapped to university curriculum & batches
       const sectionList = [
         { name: 'FA24-BCS-1-A (57)', count: 16, batchKey: 'Batch 2024' },
         { name: 'FA24-BCS-1-B (57)', count: 16, batchKey: 'Batch 2024' },
@@ -57,7 +50,6 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
       ];
 
       setSections(sectionList);
-
     } catch (e) {
       console.log('Error loading timetable data', e);
     } finally {
@@ -88,7 +80,7 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <CuiHeader title="CUI Timetable" />
+      <CuiHeader title="CUI Timetable" rightBadge="SU26" />
 
       {/* Top Segmented Switcher (Teachers | Sections) */}
       <View style={styles.tabSwitcherContainer}>
@@ -98,6 +90,12 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
             onPress={() => setActiveTab('teachers')}
             activeOpacity={0.8}
           >
+            <GraduationCap
+              size={16}
+              color={activeTab === 'teachers' ? '#FFFFFF' : Colors.textSecondary}
+              style={{ marginRight: 6 }}
+              strokeWidth={2.2}
+            />
             <Text
               style={[styles.tabButtonText, activeTab === 'teachers' && styles.tabButtonTextActive]}
             >
@@ -110,6 +108,12 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
             onPress={() => setActiveTab('sections')}
             activeOpacity={0.8}
           >
+            <BookOpen
+              size={15}
+              color={activeTab === 'sections' ? '#FFFFFF' : Colors.textSecondary}
+              style={{ marginRight: 6 }}
+              strokeWidth={2.2}
+            />
             <Text
               style={[styles.tabButtonText, activeTab === 'sections' && styles.tabButtonTextActive]}
             >
@@ -121,21 +125,27 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
 
       {/* Search Bar */}
       <View style={styles.searchWrapper}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder={activeTab === 'teachers' ? 'Search teacher name...' : 'Search section (e.g. FA24)...'}
-          placeholderTextColor={Colors.textMuted}
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-        />
+        <View style={styles.searchBox}>
+          <Search size={17} color={Colors.primaryLight} style={{ marginRight: 8 }} strokeWidth={2.2} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder={activeTab === 'teachers' ? 'Search teacher name...' : 'Search section (e.g. FA24, BCS)...'}
+            placeholderTextColor={Colors.textMuted}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+        </View>
       </View>
 
       {/* Count Indicator */}
-      <Text style={styles.countText}>
-        {activeTab === 'sections'
-          ? `${filteredSections.length} sections found`
-          : `${filteredTeachers.length} teachers found`}
-      </Text>
+      <View style={styles.countRow}>
+        <Sparkles size={12} color={Colors.accentGold} style={{ marginRight: 4 }} />
+        <Text style={styles.countText}>
+          {activeTab === 'sections'
+            ? `${filteredSections.length} sections found`
+            : `${filteredTeachers.length} teachers found`}
+        </Text>
+      </View>
 
       {/* List Feed */}
       <FlatList
@@ -146,7 +156,7 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />
         }
-        renderItem={({ item }) => {
+        renderItem={({ item, index }) => {
           if (activeTab === 'sections') {
             return (
               <TouchableOpacity
@@ -155,22 +165,23 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
                   navigation.navigate('DetailSchedule', {
                     title: item.name,
                     filterType: 'section',
-                    filterValue: item.batchKey || item.name,
+                    filterValue: item.batchKey,
                   })
                 }
                 activeOpacity={0.7}
               >
-
                 <View style={styles.iconBox}>
-                  <Book size={18} color="#0284C7" />
+                  <BookOpen size={20} color={Colors.primary} strokeWidth={2.2} />
                 </View>
 
                 <View style={styles.itemDetails}>
                   <Text style={styles.itemTitle}>{item.name}</Text>
-                  <Text style={styles.itemSubtitle}>Section</Text>
+                  <Text style={styles.itemSubtitle}>Academic Section • {item.batchKey}</Text>
                 </View>
 
-                <ChevronRight size={18} color={Colors.textMuted} />
+                <View style={styles.arrowCircle}>
+                  <ChevronRight size={16} color={Colors.primary} strokeWidth={2.5} />
+                </View>
               </TouchableOpacity>
             );
           }
@@ -187,8 +198,8 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
               }
               activeOpacity={0.7}
             >
-              <View style={styles.iconBox}>
-                <User size={18} color="#0284C7" />
+              <View style={[styles.iconBox, { backgroundColor: '#FAF7DC' }]}>
+                <GraduationCap size={22} color="#8A7B0A" strokeWidth={2.2} />
               </View>
 
               <View style={styles.itemDetails}>
@@ -196,10 +207,12 @@ export const TimetableScreen: React.FC<TimetableScreenProps> = ({ navigation }) 
                   {item.department ? `${item.department} ` : ''}
                   {item.name}
                 </Text>
-                <Text style={styles.itemSubtitle}>Teacher</Text>
+                <Text style={styles.itemSubtitle}>Faculty Member • {item.total_sessions} sessions</Text>
               </View>
 
-              <ChevronRight size={18} color={Colors.textMuted} />
+              <View style={styles.arrowCircle}>
+                <ChevronRight size={16} color={Colors.primary} strokeWidth={2.5} />
+              </View>
             </TouchableOpacity>
           );
         }}
@@ -216,29 +229,40 @@ const styles = StyleSheet.create({
   tabSwitcherContainer: {
     paddingHorizontal: 16,
     paddingTop: 16,
-    paddingBottom: 12,
+    paddingBottom: 10,
   },
   tabSwitcher: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 4,
     borderWidth: 1,
     borderColor: Colors.border,
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
   },
   tabButton: {
     flex: 1,
+    flexDirection: 'row',
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
   tabButtonActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primary, // #3E0F8D
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
   },
   tabButtonText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '800',
     color: Colors.textSecondary,
   },
   tabButtonTextActive: {
@@ -246,24 +270,40 @@ const styles = StyleSheet.create({
   },
   searchWrapper: {
     paddingHorizontal: 16,
-    marginBottom: 8,
+    marginBottom: 6,
   },
-  searchInput: {
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 14,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: Colors.textPrimary,
+    paddingVertical: 2,
     borderWidth: 1,
     borderColor: Colors.border,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 3,
+    elevation: 1,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 11,
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.textPrimary,
+  },
+  countRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    marginBottom: 10,
   },
   countText: {
     fontSize: 12,
-    fontWeight: '500',
-    color: Colors.textSecondary,
-    paddingHorizontal: 18,
-    marginBottom: 10,
+    fontWeight: '700',
+    color: Colors.primaryLight,
   },
   listContent: {
     paddingHorizontal: 16,
@@ -273,20 +313,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 14,
     marginBottom: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
-    shadowRadius: 3,
+    shadowRadius: 4,
     elevation: 2,
+    borderWidth: 1,
+    borderColor: '#EFEAF6',
   },
   iconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#E0F2FE',
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: '#EFE7FA',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -296,12 +338,21 @@ const styles = StyleSheet.create({
   },
   itemTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '800',
     color: Colors.textPrimary,
     marginBottom: 2,
   },
   itemSubtitle: {
     fontSize: 11,
-    color: Colors.textMuted,
+    color: Colors.textSecondary,
+    fontWeight: '500',
+  },
+  arrowCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#F3F0FA',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -9,6 +9,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Sparkles, Calendar } from 'lucide-react-native';
 import { CuiHeader } from '../components/CuiHeader';
 import { CuiClassCard } from '../components/CuiClassCard';
 import { EmptyState } from '../components/EmptyState';
@@ -72,7 +73,6 @@ export const DetailScheduleScreen: React.FC<DetailScheduleScreenProps> = ({ rout
         return a.start_time.localeCompare(b.start_time);
       });
       setSessions(list);
-
     } catch (e) {
       console.log('Error fetching detail schedule', e);
     } finally {
@@ -93,14 +93,25 @@ export const DetailScheduleScreen: React.FC<DetailScheduleScreenProps> = ({ rout
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header with Back Arrow */}
-      <CuiHeader title={title} showBack={true} onBack={() => navigation.goBack()} />
+      <CuiHeader
+        title={title}
+        showBack={true}
+        onBack={() => navigation.goBack()}
+        rightBadge={filterType === 'teacher' ? 'Faculty' : 'Section'}
+      />
 
       {/* Select Day Section Header */}
       <View style={styles.selectDayHeader}>
-        <Text style={styles.selectDayTitle}>Select Day</Text>
-        <Text style={styles.classCountText}>
-          {sessions.length} {sessions.length === 1 ? 'class' : 'classes'}
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Calendar size={16} color={Colors.primary} style={{ marginRight: 6 }} strokeWidth={2.2} />
+          <Text style={styles.selectDayTitle}>Select Day</Text>
+        </View>
+
+        <View style={styles.classCountBadge}>
+          <Text style={styles.classCountText}>
+            {sessions.length} {sessions.length === 1 ? 'class' : 'classes'}
+          </Text>
+        </View>
       </View>
 
       {/* Horizontal Day Pills */}
@@ -135,8 +146,12 @@ export const DetailScheduleScreen: React.FC<DetailScheduleScreenProps> = ({ rout
         <FlatList
           data={sessions}
           keyExtractor={(item, index) => `${item.course}-${item.start_time}-${index}`}
-          renderItem={({ item }) => (
-            <CuiClassCard session={item} viewType={filterType === 'teacher' ? 'teacher' : 'section'} />
+          renderItem={({ item, index }) => (
+            <CuiClassCard
+              session={item}
+              viewType={filterType === 'teacher' ? 'teacher' : 'section'}
+              index={index}
+            />
           )}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
@@ -170,14 +185,22 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   selectDayTitle: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '800',
     color: Colors.textPrimary,
   },
+  classCountBadge: {
+    backgroundColor: Colors.accentGoldLight,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(228, 218, 114, 0.4)',
+  },
   classCountText: {
-    fontSize: 13,
-    color: Colors.textSecondary,
-    fontWeight: '500',
+    fontSize: 11,
+    color: '#8A7B0A',
+    fontWeight: '800',
   },
   daysScrollWrapper: {
     paddingBottom: 12,
@@ -189,21 +212,31 @@ const styles = StyleSheet.create({
   dayPill: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 18,
-    paddingVertical: 14,
+    paddingVertical: 12,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: Colors.border,
     minWidth: 80,
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   dayPillActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primary, // #3E0F8D
     borderColor: Colors.primary,
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 3,
   },
   dayPillText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '800',
     color: Colors.textSecondary,
   },
   dayPillTextActive: {

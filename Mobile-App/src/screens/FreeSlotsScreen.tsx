@@ -9,7 +9,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { DoorOpen, Clock } from 'lucide-react-native';
+import { DoorOpen, Clock, CheckCircle2, Sparkles } from 'lucide-react-native';
 import { CuiHeader } from '../components/CuiHeader';
 import { EmptyState } from '../components/EmptyState';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
@@ -58,7 +58,7 @@ export const FreeSlotsScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <CuiHeader title="CUI Timetable" />
+      <CuiHeader title="CUI Timetable" rightBadge="Vacant" />
 
       {/* Top Day Selector with Counts */}
       <View style={styles.daysContainer}>
@@ -88,10 +88,16 @@ export const FreeSlotsScreen: React.FC = () => {
 
       {/* Select Time Slot Header */}
       <View style={styles.slotSectionHeader}>
-        <Text style={styles.sectionHeading}>Select Time Slot</Text>
-        <Text style={styles.availableCountText}>
-          {data?.total_available || 35} available
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Clock size={16} color={Colors.primary} style={{ marginRight: 6 }} strokeWidth={2.2} />
+          <Text style={styles.sectionHeading}>Select Time Slot</Text>
+        </View>
+
+        <View style={styles.availableCountBadge}>
+          <Text style={styles.availableCountText}>
+            {data?.total_available || 35} available
+          </Text>
+        </View>
       </View>
 
       {/* Horizontal Slot Cards */}
@@ -146,13 +152,13 @@ export const FreeSlotsScreen: React.FC = () => {
           renderItem={({ item }) => (
             <View style={styles.roomCard}>
               <View style={styles.roomIconBox}>
-                <DoorOpen size={20} color="#10B981" />
+                <DoorOpen size={22} color={Colors.primary} strokeWidth={2.2} />
               </View>
 
               <View style={styles.roomDetails}>
                 <Text style={styles.roomName}>{item} (63)</Text>
                 <View style={styles.roomTimeRow}>
-                  <Clock size={12} color={Colors.textSecondary} style={{ marginRight: 4 }} />
+                  <Clock size={12} color={Colors.primaryLight} style={{ marginRight: 4 }} strokeWidth={2} />
                   <Text style={styles.roomTimeText}>
                     {currentSlotInfo.name} • {currentSlotInfo.time}
                   </Text>
@@ -160,7 +166,7 @@ export const FreeSlotsScreen: React.FC = () => {
               </View>
 
               <View style={styles.availableBadge}>
-                <View style={styles.bulletDot} />
+                <CheckCircle2 size={12} color={Colors.success} style={{ marginRight: 4 }} strokeWidth={2.5} />
                 <Text style={styles.availableBadgeText}>Available</Text>
               </View>
             </View>
@@ -200,14 +206,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minWidth: 95,
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 3,
+    elevation: 1,
   },
   dayCardActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primary, // #3E0F8D
     borderColor: Colors.primary,
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 3,
   },
   dayName: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '800',
     color: Colors.textPrimary,
     marginBottom: 2,
   },
@@ -217,9 +233,10 @@ const styles = StyleSheet.create({
   dayCount: {
     fontSize: 11,
     color: Colors.textSecondary,
+    fontWeight: '600',
   },
   dayCountActive: {
-    color: '#DDEEFF',
+    color: Colors.accentGold, // #E4DA72 gold text
   },
   slotSectionHeader: {
     flexDirection: 'row',
@@ -233,10 +250,16 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: Colors.textPrimary,
   },
+  availableCountBadge: {
+    backgroundColor: Colors.accentGoldLight,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 10,
+  },
   availableCountText: {
-    fontSize: 13,
-    color: Colors.textSecondary,
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#8A7B0A',
+    fontWeight: '800',
   },
   slotCardsWrapper: {
     marginBottom: 16,
@@ -257,26 +280,26 @@ const styles = StyleSheet.create({
     minWidth: 80,
   },
   slotCardActive: {
-    backgroundColor: '#DDEEFF',
-    borderColor: '#0284C7',
+    backgroundColor: '#EFE7FA',
+    borderColor: Colors.primary,
     borderWidth: 1.5,
   },
   slotIdText: {
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '900',
     color: Colors.textPrimary,
     marginBottom: 2,
   },
   slotIdTextActive: {
-    color: '#0284C7',
+    color: Colors.primary,
   },
   slotTimeText: {
     fontSize: 9,
     color: Colors.textSecondary,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   slotTimeTextActive: {
-    color: '#0369A1',
+    color: Colors.primaryLight,
   },
   roomsHeader: {
     flexDirection: 'row',
@@ -288,7 +311,7 @@ const styles = StyleSheet.create({
   availableTogglePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E8F8F0',
+    backgroundColor: '#E8F7EE',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 20,
@@ -299,13 +322,13 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#10B981',
+    backgroundColor: '#0D8A52',
     marginRight: 6,
   },
   togglePillText: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#059669',
+    fontWeight: '800',
+    color: '#0D8A52',
   },
   listContent: {
     paddingHorizontal: 16,
@@ -318,17 +341,19 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 14,
     marginBottom: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
-    shadowRadius: 3,
+    shadowRadius: 4,
     elevation: 2,
+    borderWidth: 1,
+    borderColor: '#EFEAF6',
   },
   roomIconBox: {
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#D4F5E2',
+    backgroundColor: '#EFE7FA',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
@@ -349,26 +374,19 @@ const styles = StyleSheet.create({
   roomTimeText: {
     fontSize: 11,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   availableBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E8F8F0',
+    backgroundColor: '#E8F7EE',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 12,
   },
-  bulletDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#10B981',
-    marginRight: 5,
-  },
   availableBadgeText: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#059669',
+    fontWeight: '800',
+    color: '#0D8A52',
   },
 });

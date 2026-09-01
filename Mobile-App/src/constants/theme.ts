@@ -1,75 +1,102 @@
+// Custom Palette from user specification:
+// 1. Deep Royal Purple: #3E0F8D
+// 2. Accent Violet:     #9564DD
+// 3. Warm Gold/Yellow:  #E4DA72
+// 4. Soft Neutral Gray: #EEEEEE
+
 export const Colors = {
-  // CUI Official Navy Blue Theme
-  primary: '#003B73',        // Deep CUI Navy Blue
-  primaryDark: '#00254D',
-  primaryLight: '#0056A8',
-  headerBg: '#003B73',
-  primaryGlow: 'rgba(0, 59, 115, 0.12)',
+  // Brand Primary & Accents
+  primary: '#3E0F8D',          // Deep Royal Purple (rgb: 62, 15, 141)
+  primaryDark: '#2C0B66',      // Darker shade for depth
+  primaryLight: '#9564DD',     // Accent Lavender/Violet (rgb: 149, 100, 221)
+  primaryGlow: 'rgba(149, 100, 221, 0.15)',
+  accentGold: '#E4DA72',       // Warm Gold / Soft Yellow (rgb: 228, 218, 114)
+  accentGoldLight: '#FAF7DC',
+  headerBg: '#3E0F8D',
 
   // Background & Surfaces
-  background: '#F4F6FA',     // Soft light gray
-  surface: '#FFFFFF',        // Pure white cards
-  surfaceLight: '#F8FAFC',
-  surfaceSecondary: '#F8FAFC',
-  border: '#E2E8F0',
-  borderLight: '#EDF2F7',
+  background: '#F7F6FA',       // Subtle tinted background
+  surface: '#FFFFFF',          // Pure white elevated cards
+  surfaceLight: '#F3F0FA',     // Soft lavender tinted surface
+  surfaceSecondary: '#EEEEEE', // Soft Neutral Gray (rgb: 238, 238, 238)
+  border: '#E5DFEE',
+  borderLight: '#F0EBF7',
 
-  // Text Colors
-  textPrimary: '#1E293B',
-  textSecondary: '#64748B',
-  textMuted: '#94A3B8',
+  // Text Hierarchy
+  textPrimary: '#1F1438',      // Deep purple-slate dark text
+  textSecondary: '#6B5F80',    // Medium purple-gray
+  textMuted: '#9B90B0',        // Soft muted text
   textWhite: '#FFFFFF',
 
-  // Pastel Slot Block Colors (Matching real app screenshots)
+  // Slot Theme Pastel Boxes
+  slotPurple: {
+    bg: '#EFE7FA',             // Soft lavender
+    text: '#3E0F8D',
+    tagBg: '#FAF7DC',          // Gold tag
+    tagText: '#8A7B0A',
+  },
+  slotViolet: {
+    bg: '#E9E0F8',             // Light violet
+    text: '#7A38D6',
+    tagBg: '#EFE7FA',
+    tagText: '#3E0F8D',
+  },
+  slotGold: {
+    bg: '#FAF7DC',             // Warm soft gold
+    text: '#948308',
+    tagBg: '#EFE7FA',
+    tagText: '#3E0F8D',
+  },
+  slotGray: {
+    bg: '#EEEEEE',             // Soft neutral gray
+    text: '#3E0F8D',
+    tagBg: '#FAF7DC',
+    tagText: '#8A7B0A',
+  },
+
+  // Backward compatible slot colors
   slotBlue: {
-    bg: '#DDEEFF',
-    text: '#0284C7',
-    tagBg: '#E0F2FE',
-    tagText: '#0369A1',
+    bg: '#E9E0F8',
+    text: '#3E0F8D',
+    tagBg: '#FAF7DC',
+    tagText: '#8A7B0A',
   },
   slotAmber: {
-    bg: '#FFE8D1',
-    text: '#D97706',
-    tagBg: '#FEF3C7',
-    tagText: '#B45309',
+    bg: '#FAF7DC',
+    text: '#948308',
+    tagBg: '#EFE7FA',
+    tagText: '#3E0F8D',
   },
   slotGreen: {
-    bg: '#D4F5E2',
-    text: '#059669',
-    tagBg: '#D1FAE5',
-    tagText: '#047857',
-  },
-  slotPurple: {
-    bg: '#F0E5FC',
-    text: '#9333EA',
-    tagBg: '#F3E8FF',
-    tagText: '#7E22CE',
+    bg: '#E2F7EC',
+    text: '#0D8A52',
+    tagBg: '#FAF7DC',
+    tagText: '#8A7B0A',
   },
 
-  // Available Status Badges
-  availableBg: '#E8F8F0',
-  availableText: '#10B981',
+  // Status & Badges
+  availableBg: '#E8F7EE',
+  availableText: '#0D8A52',
   availableDot: '#10B981',
+  success: '#0D8A52',
+  error: '#DC2626',
+  warning: '#D97706',
 
-  // General Status
-  success: '#10B981',
-  error: '#EF4444',
-  warning: '#F59E0B',
-  labBadgeText: '#D97706',
-  labBadgeBg: '#FEF3C7',
-  labBorder: '#F59E0B',
-  oneHrBadgeBg: '#F3E8FF',
-  oneHrBadgeText: '#9333EA',
-  oneHrBorder: '#A855F7',
-  lecBadgeBg: '#E0F2FE',
-  lecBadgeText: '#0284C7',
-  lecBorder: '#0284C7',
+  // Legacy badges
+  labBadgeBg: '#FAF7DC',
+  labBadgeText: '#948308',
+  labBorder: '#E4DA72',
+  oneHrBadgeBg: '#EFE7FA',
+  oneHrBadgeText: '#3E0F8D',
+  oneHrBorder: '#9564DD',
+  lecBadgeBg: '#F3F0FA',
+  lecBadgeText: '#3E0F8D',
+  lecBorder: '#9564DD',
 
-  // Tab bar
-  tabActive: '#003B73',
-  tabInactive: '#94A3B8',
+  // Bottom Navigation
+  tabActive: '#3E0F8D',
+  tabInactive: '#9B90B0',
 };
-
 
 export const SlotTimes = [
   { id: 1, name: 'S1', time: '8:30 - 9:55' },

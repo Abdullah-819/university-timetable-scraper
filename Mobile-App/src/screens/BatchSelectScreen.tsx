@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Sparkles,
   BookOpen,
-  Calendar,
 } from 'lucide-react-native';
 import { StorageService } from '../storage';
 import { Colors } from '../constants/theme';
@@ -34,6 +33,7 @@ interface BatchCardData {
   semesterNo: string;
   courses: string[];
   color: string;
+  borderActive: string;
 }
 
 const BATCH_PRESETS: BatchCardData[] = [
@@ -43,8 +43,9 @@ const BATCH_PRESETS: BatchCardData[] = [
     yearLabel: '1st Year (Freshmen)',
     section: 'BCS-1A',
     semesterNo: 'Semester 1 & 2',
-    courses: ['Programming Fundamentals', 'Calculus and Analytic Geometry', 'Applied Physics'],
-    color: '#38BDF8',
+    courses: ['Programming Fundamentals', 'Calculus & Geometry', 'Applied Physics'],
+    color: '#9564DD', // Violet
+    borderActive: '#3E0F8D',
   },
   {
     id: 'Batch 2023',
@@ -52,8 +53,9 @@ const BATCH_PRESETS: BatchCardData[] = [
     yearLabel: '2nd Year (Sophomore)',
     section: 'BCS-3A',
     semesterNo: 'Semester 3 & 4',
-    courses: ['Data Structures', 'Computer Organization & Assembly', 'Digital Logic Design', 'Linear Algebra'],
-    color: '#34D399',
+    courses: ['Data Structures', 'COAL Assembly', 'Digital Logic Design', 'Linear Algebra'],
+    color: '#3E0F8D', // Deep Royal Purple
+    borderActive: '#3E0F8D',
   },
   {
     id: 'Batch 2022',
@@ -61,8 +63,9 @@ const BATCH_PRESETS: BatchCardData[] = [
     yearLabel: '3rd Year (Junior)',
     section: 'BCS-5A',
     semesterNo: 'Semester 5 & 6',
-    courses: ['Mobile Application Development', 'Web Development', 'Multivariable Calculus', 'Human Resource Mgmt'],
-    color: '#A855F7',
+    courses: ['Mobile App Development', 'Web Development', 'Multivariable Calculus', 'HRM'],
+    color: '#7A38D6', // Medium Violet
+    borderActive: '#3E0F8D',
   },
   {
     id: 'Batch 2021',
@@ -71,7 +74,8 @@ const BATCH_PRESETS: BatchCardData[] = [
     section: 'BCS-7A',
     semesterNo: 'Semester 7 & 8',
     courses: ['Machine Learning', 'Compiler Construction', 'Information Security'],
-    color: '#F59E0B',
+    color: '#8A7B0A', // Warm Gold
+    borderActive: '#3E0F8D',
   },
 ];
 
@@ -115,12 +119,12 @@ export const BatchSelectScreen: React.FC<BatchSelectScreenProps> = ({ navigation
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" backgroundColor={Colors.headerBg} />
 
       {/* Header Banner */}
       <View style={styles.header}>
         <View style={styles.headerIconBox}>
-          <GraduationCap size={22} color={Colors.primary} />
+          <GraduationCap size={24} color="#E4DA72" strokeWidth={2.2} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.headerSubtitle}>COMSATS UNIVERSITY ISLAMABAD</Text>
@@ -129,15 +133,15 @@ export const BatchSelectScreen: React.FC<BatchSelectScreenProps> = ({ navigation
       </View>
 
       <Text style={styles.infoText}>
-        The schedule engine will fetch and isolate classes specifically for your selected batch.
+        Select your batch to load your personalized weekly timetable and classrooms.
       </Text>
 
       {/* Search Input */}
       <View style={styles.searchBox}>
-        <Search size={16} color={Colors.textMuted} style={styles.searchIcon} />
+        <Search size={17} color={Colors.primaryLight} style={styles.searchIcon} strokeWidth={2.2} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search batch (e.g. 2023, FA23, 2024, BCS-3A)..."
+          placeholder="Search batch (e.g. 2023, FA23, BCS-3A)..."
           placeholderTextColor={Colors.textMuted}
           value={searchQuery}
           onChangeText={setSearchQuery}
@@ -169,8 +173,8 @@ export const BatchSelectScreen: React.FC<BatchSelectScreenProps> = ({ navigation
                 <View style={{ flex: 1 }}>
                   <View style={styles.batchTitleRow}>
                     <Text style={styles.batchTitle}>{batch.batchName}</Text>
-                    <View style={[styles.sectionTag, { backgroundColor: `${batch.color}20` }]}>
-                      <Text style={[styles.sectionTagText, { color: batch.color }]}>
+                    <View style={[styles.sectionTag, { backgroundColor: '#EFE7FA' }]}>
+                      <Text style={[styles.sectionTagText, { color: Colors.primary }]}>
                         {batch.section}
                       </Text>
                     </View>
@@ -181,13 +185,13 @@ export const BatchSelectScreen: React.FC<BatchSelectScreenProps> = ({ navigation
                 </View>
 
                 <View style={[styles.checkCircle, isSelected && styles.checkCircleActive]}>
-                  {isSelected && <CheckCircle2 size={20} color={Colors.primary} />}
+                  {isSelected && <CheckCircle2 size={22} color={Colors.primary} strokeWidth={2.5} />}
                 </View>
               </View>
 
               {/* Courses Preview Chips */}
               <View style={styles.coursesPreview}>
-                <BookOpen size={12} color={Colors.textMuted} style={{ marginRight: 6, marginTop: 2 }} />
+                <BookOpen size={12} color={Colors.primaryLight} style={{ marginRight: 6, marginTop: 2 }} strokeWidth={2} />
                 <Text style={styles.coursesListText} numberOfLines={2}>
                   {batch.courses.join(' • ')}
                 </Text>
@@ -205,9 +209,9 @@ export const BatchSelectScreen: React.FC<BatchSelectScreenProps> = ({ navigation
           activeOpacity={0.85}
         >
           <Text style={styles.continueButtonText}>
-            Continue to My Schedule ({selectedBatch})
+            Continue to Timetable ({selectedBatch})
           </Text>
-          <ArrowRight size={18} color="#070B14" />
+          <ArrowRight size={18} color="#FFFFFF" strokeWidth={2.5} />
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -222,49 +226,58 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: Colors.primary, // #3E0F8D
     paddingHorizontal: 20,
     paddingTop: 16,
-    paddingBottom: 10,
+    paddingBottom: 16,
     gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(228, 218, 114, 0.3)',
   },
   headerIconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: Colors.primaryGlow,
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.4)',
+    borderColor: '#E4DA72',
   },
   headerSubtitle: {
     fontSize: 10,
     fontWeight: '800',
-    color: Colors.primary,
+    color: '#E4DA72', // Gold
     letterSpacing: 1.5,
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: '900',
-    color: Colors.textPrimary,
+    color: '#FFFFFF',
   },
   infoText: {
     fontSize: 12,
     color: Colors.textSecondary,
     paddingHorizontal: 20,
-    marginBottom: 14,
+    marginTop: 14,
+    marginBottom: 12,
     lineHeight: 18,
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surface,
+    backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
-    marginBottom: 14,
-    borderRadius: 12,
+    marginBottom: 12,
+    borderRadius: 14,
     paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: Colors.border,
+    shadowColor: '#3E0F8D',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 3,
+    elevation: 1,
   },
   searchIcon: {
     marginRight: 8,
@@ -274,6 +287,7 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
     color: Colors.textPrimary,
     fontSize: 13,
+    fontWeight: '600',
   },
   searchGoBtn: {
     backgroundColor: Colors.primary,
@@ -284,29 +298,30 @@ const styles = StyleSheet.create({
   searchGoText: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#070B14',
+    color: '#FFFFFF',
   },
   cardsScroll: {
     flex: 1,
     paddingHorizontal: 20,
   },
   batchCard: {
-    backgroundColor: Colors.surface,
-    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     borderLeftWidth: 4,
     borderWidth: 1,
-    borderColor: Colors.border,
-    shadowColor: '#000',
+    borderColor: '#EFEAF6',
+    shadowColor: '#3E0F8D',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.04,
     shadowRadius: 4,
-    elevation: 3,
+    elevation: 2,
   },
   batchCardActive: {
     borderColor: Colors.primary,
-    backgroundColor: '#132035',
+    backgroundColor: '#FAF8FD',
+    shadowOpacity: 0.1,
   },
   cardTop: {
     flexDirection: 'row',
@@ -321,7 +336,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   batchTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '800',
     color: Colors.textPrimary,
   },
@@ -337,14 +352,14 @@ const styles = StyleSheet.create({
   yearSubtitle: {
     fontSize: 12,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   checkCircle: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: Colors.borderLight,
+    borderColor: '#D4CCE4',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -354,32 +369,33 @@ const styles = StyleSheet.create({
   coursesPreview: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: Colors.surfaceLight,
+    backgroundColor: '#F7F4FB',
     padding: 10,
-    borderRadius: 8,
+    borderRadius: 10,
   },
   coursesListText: {
     fontSize: 11,
     color: Colors.textSecondary,
     flex: 1,
     lineHeight: 16,
+    fontWeight: '500',
   },
   bottomBar: {
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderTopWidth: 1,
     borderTopColor: Colors.border,
-    backgroundColor: Colors.background,
+    backgroundColor: '#FFFFFF',
   },
   continueButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primary, // #3E0F8D
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 14,
     gap: 8,
-    shadowColor: Colors.primary,
+    shadowColor: '#3E0F8D',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -388,6 +404,6 @@ const styles = StyleSheet.create({
   continueButtonText: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#070B14',
+    color: '#FFFFFF',
   },
 });

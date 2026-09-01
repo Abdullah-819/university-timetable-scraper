@@ -21,22 +21,22 @@ const MainTabs: React.FC = () => {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
-          borderTopColor: '#E2E8F0',
+          borderTopColor: '#EFEAF6',
           borderTopWidth: 1,
-          height: 60,
-          paddingBottom: 6,
+          height: 62,
+          paddingBottom: 8,
           paddingTop: 6,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: -2 },
-          shadowOpacity: 0.04,
-          shadowRadius: 4,
-          elevation: 8,
+          shadowColor: '#3E0F8D',
+          shadowOffset: { width: 0, height: -3 },
+          shadowOpacity: 0.05,
+          shadowRadius: 5,
+          elevation: 10,
         },
-        tabBarActiveTintColor: '#003B73',
-        tabBarInactiveTintColor: '#94A3B8',
+        tabBarActiveTintColor: '#3E0F8D', // Deep Royal Purple
+        tabBarInactiveTintColor: '#9B90B0', // Soft purple-gray
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: '700',
+          fontWeight: '800',
         },
       }}
     >
@@ -45,7 +45,9 @@ const MainTabs: React.FC = () => {
         component={TimetableScreen}
         options={{
           tabBarLabel: 'Timetable',
-          tabBarIcon: ({ color }) => <Calendar size={22} color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <Calendar size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
         }}
       />
 
@@ -54,7 +56,9 @@ const MainTabs: React.FC = () => {
         component={FreeSlotsScreen}
         options={{
           tabBarLabel: 'FreeSlots',
-          tabBarIcon: ({ color }) => <MapPin size={22} color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <MapPin size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
         }}
       />
 
@@ -63,7 +67,9 @@ const MainTabs: React.FC = () => {
         component={PortalScreen}
         options={{
           tabBarLabel: 'Portal',
-          tabBarIcon: ({ color }) => <User size={22} color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
         }}
       />
     </Tab.Navigator>
