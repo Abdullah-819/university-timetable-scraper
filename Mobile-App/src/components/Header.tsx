@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { Calendar as CalendarIcon, Sparkles } from 'lucide-react-native';
+import { Sparkles, GraduationCap } from 'lucide-react-native';
 import { Colors } from '../constants/theme';
 
 interface HeaderProps {
@@ -9,6 +9,8 @@ interface HeaderProps {
   selectedDay?: string;
   onSelectDay?: (day: string) => void;
   showDaySelector?: boolean;
+  batch?: string | null;
+  onBatchPress?: () => void;
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -19,6 +21,8 @@ export const Header: React.FC<HeaderProps> = ({
   selectedDay,
   onSelectDay,
   showDaySelector = false,
+  batch,
+  onBatchPress,
 }) => {
   return (
     <View style={styles.container}>
@@ -29,9 +33,22 @@ export const Header: React.FC<HeaderProps> = ({
           {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
         </View>
 
-        <View style={styles.semesterBadge}>
-          <Sparkles size={12} color={Colors.primary} style={{ marginRight: 4 }} />
-          <Text style={styles.semesterText}>SU26</Text>
+        <View style={styles.badgeGroup}>
+          {batch && (
+            <TouchableOpacity
+              style={styles.batchBadge}
+              onPress={onBatchPress}
+              activeOpacity={0.7}
+            >
+              <GraduationCap size={12} color={Colors.primary} style={{ marginRight: 4 }} />
+              <Text style={styles.batchText}>{batch.replace('Batch ', '')}</Text>
+            </TouchableOpacity>
+          )}
+
+          <View style={styles.semesterBadge}>
+            <Sparkles size={11} color={Colors.primary} style={{ marginRight: 3 }} />
+            <Text style={styles.semesterText}>SU26</Text>
+          </View>
         </View>
       </View>
 
@@ -90,30 +107,51 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     flex: 1,
+    marginRight: 8,
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 11,
     color: Colors.textSecondary,
     marginTop: 2,
+  },
+  badgeGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  batchBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#162846',
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(56, 189, 248, 0.4)',
+  },
+  batchText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: Colors.primary,
   },
   semesterBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.primaryGlow,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingVertical: 5,
-    borderRadius: 20,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: 'rgba(56, 189, 248, 0.3)',
   },
   semesterText: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
     color: Colors.primary,
   },

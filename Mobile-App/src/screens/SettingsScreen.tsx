@@ -10,14 +10,16 @@ import {
   Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Server, Trash2, CheckCircle2, Globe, Sparkles, ExternalLink, Shield } from 'lucide-react-native';
+import { Server, Trash2, CheckCircle2, Globe, Sparkles, ExternalLink, Shield, GraduationCap, RefreshCw } from 'lucide-react-native';
 import { StorageService, DEFAULT_BACKEND_URL } from '../storage';
 import { ApiService } from '../api/client';
 import { Header } from '../components/Header';
 import { Colors } from '../constants/theme';
 
-export const SettingsScreen: React.FC = () => {
+
+export const SettingsScreen: React.FC<{ navigation?: any }> = ({ navigation }) => {
   const [backendUrl, setBackendUrl] = useState<string>('');
+  const [activeBatch, setActiveBatch] = useState<string | null>(null);
   const [serverStatus, setServerStatus] = useState<string>('Testing...');
   const [sessionCount, setSessionCount] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState<boolean>(false);
@@ -28,9 +30,12 @@ export const SettingsScreen: React.FC = () => {
 
   const loadSettings = async () => {
     const url = await StorageService.getBackendUrl();
+    const batch = await StorageService.getBatch();
     setBackendUrl(url);
+    setActiveBatch(batch || 'Batch 2023');
     testConnection(url);
   };
+
 
   const testConnection = async (urlToTest?: string) => {
     setServerStatus('Connecting...');
@@ -84,7 +89,38 @@ export const SettingsScreen: React.FC = () => {
       <Header title="Settings & Network" subtitle="Configure Backend Connection & Storage" />
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Academic Batch Profile Card */}
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <GraduationCap size={18} color={Colors.primary} />
+            <Text style={styles.cardTitle}>Current Academic Batch</Text>
+          </View>
+
+          <View style={styles.statusRow}>
+            <Text style={styles.statusLabel}>Enrolled Batch:</Text>
+            <View style={styles.statusBadge}>
+              <Text style={[styles.statusText, { color: Colors.primary }]}>
+                {activeBatch || 'Not Selected'}
+              </Text>
+            </View>
+          </View>
+
+          <Text style={styles.cardDescription}>
+            All schedule feeds, teachers, and exams are automatically filtered for this batch.
+          </Text>
+
+          <TouchableOpacity
+            style={styles.saveBtn}
+            onPress={() => navigation?.navigate('BatchSelect')}
+            activeOpacity={0.8}
+          >
+            <RefreshCw size={14} color="#0B0F19" style={{ marginRight: 6 }} />
+            <Text style={styles.saveBtnText}>Switch / Change Batch</Text>
+          </TouchableOpacity>
+        </View>
+
         {/* Backend Connection Status Card */}
+
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Server size={18} color={Colors.primary} />

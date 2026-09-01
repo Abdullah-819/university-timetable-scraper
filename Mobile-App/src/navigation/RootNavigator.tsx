@@ -1,4 +1,5 @@
 import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   Calendar as CalendarIcon,
@@ -10,6 +11,8 @@ import {
 } from 'lucide-react-native';
 import { Colors } from '../constants/theme';
 
+import { SplashScreen } from '../screens/SplashScreen';
+import { BatchSelectScreen } from '../screens/BatchSelectScreen';
 import { TodayScreen } from '../screens/TodayScreen';
 import { MyScheduleScreen } from '../screens/MyScheduleScreen';
 import { ExploreScreen } from '../screens/ExploreScreen';
@@ -17,9 +20,10 @@ import { FreeRoomsScreen } from '../screens/FreeRoomsScreen';
 import { TeachersScreen } from '../screens/TeachersScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 
+const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-export const RootNavigator: React.FC = () => {
+const MainTabs: React.FC = () => {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -45,7 +49,7 @@ export const RootNavigator: React.FC = () => {
         component={TodayScreen}
         options={{
           tabBarLabel: 'Today',
-          tabBarIcon: ({ color, size }) => <CalendarIcon size={20} color={color} />,
+          tabBarIcon: ({ color }) => <CalendarIcon size={20} color={color} />,
         }}
       />
 
@@ -54,7 +58,7 @@ export const RootNavigator: React.FC = () => {
         component={MyScheduleScreen}
         options={{
           tabBarLabel: 'My Courses',
-          tabBarIcon: ({ color, size }) => <BookOpen size={20} color={color} />,
+          tabBarIcon: ({ color }) => <BookOpen size={20} color={color} />,
         }}
       />
 
@@ -63,7 +67,7 @@ export const RootNavigator: React.FC = () => {
         component={ExploreScreen}
         options={{
           tabBarLabel: 'Explore',
-          tabBarIcon: ({ color, size }) => <Compass size={20} color={color} />,
+          tabBarIcon: ({ color }) => <Compass size={20} color={color} />,
         }}
       />
 
@@ -72,7 +76,7 @@ export const RootNavigator: React.FC = () => {
         component={FreeRoomsScreen}
         options={{
           tabBarLabel: 'Free Rooms',
-          tabBarIcon: ({ color, size }) => <DoorOpen size={20} color={color} />,
+          tabBarIcon: ({ color }) => <DoorOpen size={20} color={color} />,
         }}
       />
 
@@ -81,7 +85,7 @@ export const RootNavigator: React.FC = () => {
         component={TeachersScreen}
         options={{
           tabBarLabel: 'Faculty',
-          tabBarIcon: ({ color, size }) => <Users size={20} color={color} />,
+          tabBarIcon: ({ color }) => <Users size={20} color={color} />,
         }}
       />
 
@@ -90,9 +94,25 @@ export const RootNavigator: React.FC = () => {
         component={SettingsScreen}
         options={{
           tabBarLabel: 'Settings',
-          tabBarIcon: ({ color, size }) => <Settings size={20} color={color} />,
+          tabBarIcon: ({ color }) => <Settings size={20} color={color} />,
         }}
       />
     </Tab.Navigator>
+  );
+};
+
+export const RootNavigator: React.FC = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{
+        headerShown: false,
+        animation: 'fade',
+      }}
+    >
+      <Stack.Screen name="Splash" component={SplashScreen} />
+      <Stack.Screen name="BatchSelect" component={BatchSelectScreen} />
+      <Stack.Screen name="MainTabs" component={MainTabs} />
+    </Stack.Navigator>
   );
 };

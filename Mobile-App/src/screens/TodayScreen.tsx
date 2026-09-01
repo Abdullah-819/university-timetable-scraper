@@ -18,12 +18,24 @@ import { EmptyState } from '../components/EmptyState';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
 import { Colors } from '../constants/theme';
 
-export const TodayScreen: React.FC = () => {
+import { StorageService } from '../storage';
+
+export const TodayScreen: React.FC<{ navigation?: any }> = ({ navigation }) => {
   const [selectedDay, setSelectedDay] = useState<string>('Monday');
+  const [selectedBatch, setSelectedBatch] = useState<string | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Load batch on focus / mount
+  useEffect(() => {
+    const loadBatch = async () => {
+      const batch = await StorageService.getBatch();
+      setSelectedBatch(batch || 'Batch 2023');
+    };
+    loadBatch();
+  }, []);
 
   // Set initial selected day to current day of week if Monday-Friday
   useEffect(() => {
@@ -39,7 +51,12 @@ export const TodayScreen: React.FC = () => {
   const fetchSchedule = useCallback(async () => {
     try {
       setError(null);
-      const data = await ApiService.getSchedule({ day: selectedDay });
+      const batch = await StorageService.getBatch();
+      const params: any = { day: selectedDay };
+      if (batch) {
+        params.batch = batch;
+      }
+      const data = await ApiService.getSchedule(params);
       // Sort sessions by start time
       const sorted = [...data.sessions].sort((a, b) => a.start_time.localeCompare(b.start_time));
       setSessions(sorted);
@@ -75,11 +92,14 @@ export const TodayScreen: React.FC = () => {
 
       <Header
         title="Campus Schedule"
-        subtitle={`${selectedDay}'s Classes & Labs`}
+        subtitle={`${selectedBatch || 'All Batches'} • ${selectedDay}`}
         selectedDay={selectedDay}
         onSelectDay={setSelectedDay}
         showDaySelector={true}
+        batch={selectedBatch}
+        onBatchPress={() => navigation?.navigate('BatchSelect')}
       />
+
 
       {loading ? (
         <LoadingSkeleton />
